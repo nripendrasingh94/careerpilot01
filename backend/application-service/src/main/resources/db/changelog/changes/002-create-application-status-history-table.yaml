@@ -1,0 +1,57 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-application-status-history-table
+      author: careeragent-team
+      changes:
+        - createTable:
+            tableName: application_status_history
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: application_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: old_status
+                  type: VARCHAR(50)
+              - column:
+                  name: new_status
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: notes
+                  type: VARCHAR(1000)
+              - column:
+                  name: changed_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: changed_by
+                  type: VARCHAR(255)
+        - addForeignKeyConstraint:
+            baseTableName: application_status_history
+            baseColumnNames: application_id
+            constraintName: fk_status_history_application
+            referencedTableName: applications
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createIndex:
+            tableName: application_status_history
+            indexName: idx_status_history_application
+            columns:
+              - column:
+                  name: application_id
+        - createIndex:
+            tableName: application_status_history
+            indexName: idx_status_history_changed_at
+            columns:
+              - column:
+                  name: changed_at

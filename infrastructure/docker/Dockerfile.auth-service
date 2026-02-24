@@ -1,0 +1,45 @@
+# Multi-stage build for CareerAgent services
+FROM eclipse-temurin:21-jdk-alpine AS builder
+
+WORKDIR /app
+
+# Copy parent POM and common module
+COPY pom.xml .
+COPY shared/common/pom.xml shared/common/
+COPY shared/common/src shared/common/src
+
+# Copy service POMs
+COPY auth-service/pom.xml auth-service/
+COPY resume-service/pom.xml resume-service/
+COPY matching-service/pom.xml matching-service/
+COPY application-service/pom.xml application-service/
+COPY audit-service/pom.xml audit-service/
+
+# Build common module first
+RUN mvn install -pl shared/common -DskipTests
+
+# Copy service sources
+COPY auth-service/src auth-service/src
+
+# Build the service
+RUN mvn package -pl auth-service -am -DskipTests
+
+# Runtime stage
+FROM eclipse-temurin:21-jre-alpine
+
+WORKDIR /app
+
+# Create non-root user
+RUN addgroup -S careeragent && adduser -S careeragent -G careeragent
+
+# Copy built artifact
+COPY --from=builder /app/auth-service/target/*.jar app.jar
+
+# Set permissions
+RUN chown -R careeragent:careeragent /app
+
+USER careeragent
+
+EXPOSE 8081
+
+ENTRYPOINT ["java", "-jar", "app.jar"]

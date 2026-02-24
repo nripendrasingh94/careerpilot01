@@ -1,0 +1,118 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-resumes-table
+      author: careeragent-team
+      changes:
+        - createTable:
+            tableName: resumes
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: tenant_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: file_url
+                  type: VARCHAR(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: file_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: file_size
+                  type: BIGINT
+              - column:
+                  name: content_type
+                  type: VARCHAR(100)
+              - column:
+                  name: raw_text
+                  type: TEXT
+              - column:
+                  name: parsed_data
+                  type: JSONB
+              - column:
+                  name: ats_score
+                  type: INTEGER
+              - column:
+                  name: embedding_id
+                  type: UUID
+              - column:
+                  name: version
+                  type: INTEGER
+                  defaultValue: 1
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_primary
+                  type: BOOLEAN
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: processing_status
+                  type: VARCHAR(20)
+                  defaultValue: 'PENDING'
+                  constraints:
+                    nullable: false
+              - column:
+                  name: processing_error
+                  type: TEXT
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted
+                  type: BOOLEAN
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: TIMESTAMP
+        - createIndex:
+            tableName: resumes
+            indexName: idx_resumes_user_tenant
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: tenant_id
+        - createIndex:
+            tableName: resumes
+            indexName: idx_resumes_processing_status
+            columns:
+              - column:
+                  name: processing_status
+        - createIndex:
+            tableName: resumes
+            indexName: idx_resumes_user_primary
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: tenant_id
+              - column:
+                  name: is_primary
+        - sql:
+            sql: CREATE INDEX idx_resumes_parsed_data ON resumes USING GIN (parsed_data)

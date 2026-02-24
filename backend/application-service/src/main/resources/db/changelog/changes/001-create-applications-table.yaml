@@ -1,0 +1,149 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-applications-table
+      author: careeragent-team
+      changes:
+        - createTable:
+            tableName: applications
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: tenant_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: resume_id
+                  type: UUID
+              - column:
+                  name: job_id
+                  type: UUID
+              - column:
+                  name: external_job_id
+                  type: VARCHAR(255)
+              - column:
+                  name: job_title
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: company
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: location
+                  type: VARCHAR(255)
+              - column:
+                  name: job_url
+                  type: VARCHAR(1000)
+              - column:
+                  name: platform
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(50)
+                  defaultValue: 'APPLIED'
+                  constraints:
+                    nullable: false
+              - column:
+                  name: match_score
+                  type: INTEGER
+              - column:
+                  name: applied_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: source
+                  type: VARCHAR(100)
+              - column:
+                  name: notes
+                  type: VARCHAR(2000)
+              - column:
+                  name: follow_up_date
+                  type: DATE
+              - column:
+                  name: archived
+                  type: BOOLEAN
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: metadata
+                  type: JSONB
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted
+                  type: BOOLEAN
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: TIMESTAMP
+        - createIndex:
+            tableName: applications
+            indexName: idx_applications_user_tenant
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: tenant_id
+        - createIndex:
+            tableName: applications
+            indexName: idx_applications_external_job_id
+            columns:
+              - column:
+                  name: external_job_id
+        - createIndex:
+            tableName: applications
+            indexName: idx_applications_status
+            columns:
+              - column:
+                  name: status
+        - createIndex:
+            tableName: applications
+            indexName: idx_applications_platform
+            columns:
+              - column:
+                  name: platform
+        - createIndex:
+            tableName: applications
+            indexName: idx_applications_applied_at
+            columns:
+              - column:
+                  name: applied_at
+        - createIndex:
+            tableName: applications
+            indexName: idx_applications_follow_up
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: tenant_id
+              - column:
+                  name: follow_up_date
+        - sql:
+            sql: CREATE INDEX idx_applications_metadata ON applications USING GIN (metadata)

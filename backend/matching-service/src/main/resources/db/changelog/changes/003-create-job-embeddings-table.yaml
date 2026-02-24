@@ -1,0 +1,86 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-job-embeddings-table
+      author: careeragent-team
+      changes:
+        - createTable:
+            tableName: job_embeddings
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: tenant_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: job_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: model
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: embedding
+                  type: vector(1536)
+              - column:
+                  name: dimensions
+                  type: INTEGER
+                  defaultValue: 1536
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted
+                  type: BOOLEAN
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: TIMESTAMP
+        - addForeignKeyConstraint:
+            baseTableName: job_embeddings
+            baseColumnNames: job_id
+            constraintName: fk_job_embeddings_job
+            referencedTableName: jobs
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createIndex:
+            tableName: job_embeddings
+            indexName: idx_job_embeddings_job
+            columns:
+              - column:
+                  name: job_id
+            unique: true
+        - createIndex:
+            tableName: job_embeddings
+            indexName: idx_job_embeddings_user_tenant
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: tenant_id
+        - sql:
+            sql: CREATE INDEX idx_job_embeddings_vector ON job_embeddings USING ivfflat (embedding vector_cosine_ops)

@@ -1,0 +1,140 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-jobs-table
+      author: careeragent-team
+      changes:
+        - createTable:
+            tableName: jobs
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: tenant_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: external_id
+                  type: VARCHAR(255)
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: company
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: TEXT
+              - column:
+                  name: location
+                  type: VARCHAR(255)
+              - column:
+                  name: remote_type
+                  type: VARCHAR(20)
+                  defaultValue: 'UNKNOWN'
+              - column:
+                  name: employment_type
+                  type: VARCHAR(20)
+                  defaultValue: 'FULL_TIME'
+              - column:
+                  name: salary_min
+                  type: INTEGER
+              - column:
+                  name: salary_max
+                  type: INTEGER
+              - column:
+                  name: salary_currency
+                  type: VARCHAR(3)
+                  defaultValue: 'USD'
+              - column:
+                  name: salary_period
+                  type: VARCHAR(20)
+                  defaultValue: 'YEARLY'
+              - column:
+                  name: url
+                  type: VARCHAR(1000)
+              - column:
+                  name: source
+                  type: VARCHAR(100)
+              - column:
+                  name: posted_date
+                  type: DATE
+              - column:
+                  name: requirements
+                  type: JSONB
+              - column:
+                  name: embedding_id
+                  type: UUID
+              - column:
+                  name: active
+                  type: BOOLEAN
+                  defaultValue: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: applied
+                  type: BOOLEAN
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted
+                  type: BOOLEAN
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: TIMESTAMP
+        - createIndex:
+            tableName: jobs
+            indexName: idx_jobs_user_tenant
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: tenant_id
+        - createIndex:
+            tableName: jobs
+            indexName: idx_jobs_external_id
+            columns:
+              - column:
+                  name: external_id
+            unique: true
+        - createIndex:
+            tableName: jobs
+            indexName: idx_jobs_active
+            columns:
+              - column:
+                  name: active
+        - createIndex:
+            tableName: jobs
+            indexName: idx_jobs_company
+            columns:
+              - column:
+                  name: company
+        - sql:
+            sql: CREATE INDEX idx_jobs_requirements ON jobs USING GIN (requirements)

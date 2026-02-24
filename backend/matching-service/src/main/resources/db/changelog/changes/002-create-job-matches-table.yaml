@@ -1,0 +1,142 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-job-matches-table
+      author: careeragent-team
+      changes:
+        - createTable:
+            tableName: job_matches
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: tenant_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: resume_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: job_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: match_score
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: recommendation
+                  type: BOOLEAN
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: skill_match_score
+                  type: INTEGER
+              - column:
+                  name: experience_match_score
+                  type: INTEGER
+              - column:
+                  name: location_match_score
+                  type: INTEGER
+              - column:
+                  name: salary_match_score
+                  type: INTEGER
+              - column:
+                  name: match_details
+                  type: JSONB
+              - column:
+                  name: viewed
+                  type: BOOLEAN
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: applied
+                  type: BOOLEAN
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: saved
+                  type: BOOLEAN
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rejected
+                  type: BOOLEAN
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rejection_reason
+                  type: VARCHAR(500)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted
+                  type: BOOLEAN
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted_at
+                  type: TIMESTAMP
+        - addForeignKeyConstraint:
+            baseTableName: job_matches
+            baseColumnNames: job_id
+            constraintName: fk_job_matches_job
+            referencedTableName: jobs
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createIndex:
+            tableName: job_matches
+            indexName: idx_job_matches_user_tenant
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: tenant_id
+        - createIndex:
+            tableName: job_matches
+            indexName: idx_job_matches_job_resume
+            columns:
+              - column:
+                  name: job_id
+              - column:
+                  name: resume_id
+            unique: true
+        - createIndex:
+            tableName: job_matches
+            indexName: idx_job_matches_score
+            columns:
+              - column:
+                  name: match_score
+        - createIndex:
+            tableName: job_matches
+            indexName: idx_job_matches_recommendation
+            columns:
+              - column:
+                  name: recommendation

@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "platform": "linkedin",
+  "selectors": {
+    "jobSearch": {
+      "jobCard": ".jobs-search-results__list-item",
+      "jobTitle": ".job-card-list__title",
+      "jobTitleLink": "a.job-card-list__title",
+      "companyName": ".job-card-container__company-name",
+      "companyLink": ".job-card-container__company-name a",
+      "location": ".job-card-container__metadata-item",
+      "jobIdAttribute": "data-job-id"
+    },
+    "jobDetails": {
+      "container": ".jobs-details__main-content",
+      "title": ".jobs-unified-top-card__job-title",
+      "company": ".jobs-unified-top-card__company-name",
+      "location": ".jobs-unified-top-card__bullet",
+      "description": ".jobs-description__content",
+      "descriptionText": ".jobs-description-content__text",
+      "applyButton": "button.jobs-apply-button[aria-label*='Easy Apply']",
+      "applyButtonAlt": ".jobs-apply-button--top-card button",
+      "alreadyApplied": ".jobs-s-apply--already-applied",
+      "jobCriteria": ".jobs-unified-top-card__job-insight"
+    },
+    "applicationForm": {
+      "modal": ".jobs-easy-apply-modal",
+      "form": ".jobs-easy-apply-form",
+      "nextButton": "button[aria-label='Continue to next step']",
+      "submitButton": "button[aria-label='Submit application']",
+      "reviewButton": "button[aria-label='Review your application']",
+      "closeButton": "button[aria-label='Dismiss']",
+      "progressBar": ".jobs-easy-apply-modal__progress-bar"
+    },
+    "formFields": {
+      "textInput": "input[type='text']",
+      "emailInput": "input[type='email']",
+      "phoneInput": "input[type='tel']",
+      "numberInput": "input[type='number']",
+      "textarea": "textarea",
+      "select": "select",
+      "radio": "input[type='radio']",
+      "checkbox": "input[type='checkbox']",
+      "fileUpload": "input[type='file']",
+      "label": "label",
+      "errorMessage": ".artdeco-inline-feedback__message"
+    },
+    "questions": {
+      "screeningQuestions": ".jobs-easy-apply-form-section__question",
+      "questionText": ".jobs-easy-apply-form-section__question-text",
+      "requiredIndicator": ".artdeco-text-input--required"
+    }
+  },
+  "urls": {
+    "jobSearch": "/jobs/search",
+    "jobView": "/jobs/view"
+  },
+  "patterns": {
+    "jobId": "\\/jobs\\/view\\/(\\d+)"
+  },
+  "delays": {
+    "minActionDelay": 3000,
+    "maxActionDelay": 8000,
+    "pageLoadDelay": 2000
+  }
+}

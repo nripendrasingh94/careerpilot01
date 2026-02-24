@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerAgent AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img src="../../assets/icon48.png" alt="CareerAgent" class="logo">
+      <h1>CareerAgent AI</h1>
+    </header>
+
+    <div class="status-section">
+      <div class="status-indicator" id="statusIndicator">
+        <span class="status-dot idle"></span>
+        <span class="status-text">Ready</span>
+      </div>
+    </div>
+
+    <div class="stats-section">
+      <div class="stat-item">
+        <span class="stat-value" id="appliedToday">0</span>
+        <span class="stat-label">Applied Today</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="remainingToday">20</span>
+        <span class="stat-label">Remaining</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="queueLength">0</span>
+        <span class="stat-label">In Queue</span>
+      </div>
+    </div>
+
+    <div class="controls-section">
+      <button id="startBtn" class="btn btn-primary">
+        <span class="btn-icon">▶</span>
+        Start Automation
+      </button>
+      
+      <button id="stopBtn" class="btn btn-secondary" disabled>
+        <span class="btn-icon">⏹</span>
+        Stop
+      </button>
+
+      <button id="emergencyStopBtn" class="btn btn-danger" disabled>
+        <span class="btn-icon">⛔</span>
+        Emergency Stop
+      </button>
+    </div>
+
+    <div class="settings-section">
+      <h3>Settings</h3>
+      
+      <div class="setting-item">
+        <label class="setting-label">
+          <input type="checkbox" id="linkedinEnabled" checked>
+          Enable LinkedIn
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <label class="setting-label">
+          <input type="checkbox" id="naukriEnabled" checked>
+          Enable Naukri
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <label class="setting-label">
+          Minimum Match Score: <span id="matchScoreValue">70</span>%
+        </label>
+        <input type="range" id="matchScoreSlider" min="50" max="95" value="70">
+      </div>
+    </div>
+
+    <div class="activity-log">
+      <h3>Recent Activity</h3>
+      <div id="activityList" class="activity-list">
+        <div class="activity-item empty">No recent activity</div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <a href="#" id="settingsLink">Settings</a>
+      <a href="#" id="helpLink">Help</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

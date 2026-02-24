@@ -1,0 +1,78 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-gdpr-deletion-requests-table
+      author: careeragent-team
+      changes:
+        - createTable:
+            tableName: gdpr_deletion_requests
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: tenant_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: request_type
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(50)
+                  defaultValue: 'PENDING'
+                  constraints:
+                    nullable: false
+              - column:
+                  name: requested_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: completed_at
+                  type: TIMESTAMP
+              - column:
+                  name: affected_entities
+                  type: JSONB
+              - column:
+                  name: deletion_summary
+                  type: JSONB
+              - column:
+                  name: verified_by
+                  type: UUID
+              - column:
+                  name: verification_notes
+                  type: VARCHAR(1000)
+              - column:
+                  name: reason
+                  type: VARCHAR(500)
+        - createIndex:
+            tableName: gdpr_deletion_requests
+            indexName: idx_gdpr_requests_tenant_user
+            columns:
+              - column:
+                  name: tenant_id
+              - column:
+                  name: user_id
+        - createIndex:
+            tableName: gdpr_deletion_requests
+            indexName: idx_gdpr_requests_status
+            columns:
+              - column:
+                  name: status
+        - createIndex:
+            tableName: gdpr_deletion_requests
+            indexName: idx_gdpr_requests_requested_at
+            columns:
+              - column:
+                  name: requested_at

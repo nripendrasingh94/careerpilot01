@@ -1,0 +1,92 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-ai-usage-logs-table
+      author: careeragent-team
+      changes:
+        - createTable:
+            tableName: ai_usage_logs
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: tenant_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: feature
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: model
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: input_tokens
+                  type: INTEGER
+              - column:
+                  name: output_tokens
+                  type: INTEGER
+              - column:
+                  name: total_tokens
+                  type: INTEGER
+              - column:
+                  name: cost_estimate
+                  type: DECIMAL(10,6)
+              - column:
+                  name: success
+                  type: BOOLEAN
+                  defaultValue: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: error_message
+                  type: TEXT
+              - column:
+                  name: request_id
+                  type: VARCHAR(100)
+              - column:
+                  name: latency_ms
+                  type: BIGINT
+              - column:
+                  name: timestamp
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: ai_usage_logs
+            indexName: idx_ai_logs_user_tenant
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: tenant_id
+        - createIndex:
+            tableName: ai_usage_logs
+            indexName: idx_ai_logs_timestamp
+            columns:
+              - column:
+                  name: timestamp
+        - createIndex:
+            tableName: ai_usage_logs
+            indexName: idx_ai_logs_feature
+            columns:
+              - column:
+                  name: feature
+        - createIndex:
+            tableName: ai_usage_logs
+            indexName: idx_ai_logs_success
+            columns:
+              - column:
+                  name: success

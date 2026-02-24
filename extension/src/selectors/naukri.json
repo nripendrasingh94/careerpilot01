@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "platform": "naukri",
+  "selectors": {
+    "jobSearch": {
+      "jobCard": ".jobTuple",
+      "jobTitle": ".title",
+      "jobTitleLink": ".title a",
+      "companyName": ".subTitle",
+      "companyLink": ".subTitle a",
+      "location": ".location",
+      "experience": ".experience",
+      "salary": ".salary",
+      "skills": ".skill",
+      "jobIdAttribute": "data-job-id"
+    },
+    "jobDetails": {
+      "container": ".jd-container",
+      "title": ".jd-header-title",
+      "company": ".jd-header-company-name",
+      "location": ".jd-header-location",
+      "experience": ".jd-header-experience",
+      "salary": ".jd-header-salary",
+      "description": ".jd-description",
+      "applyButton": ".apply-button",
+      "applyButtonAlt": "button:contains('Apply')",
+      "alreadyApplied": ".already-applied-msg",
+      "saveButton": ".save-job-button"
+    },
+    "applicationForm": {
+      "modal": ".apply-modal",
+      "form": ".apply-form",
+      "nextButton": ".next-button",
+      "submitButton": ".submit-button",
+      "closeButton": ".close-modal",
+      "progressBar": ".progress-bar"
+    },
+    "formFields": {
+      "textInput": "input[type='text']",
+      "emailInput": "input[type='email']",
+      "phoneInput": "input[type='tel']",
+      "numberInput": "input[type='number']",
+      "textarea": "textarea",
+      "select": "select",
+      "radio": "input[type='radio']",
+      "checkbox": "input[type='checkbox']",
+      "fileUpload": "input[type='file']",
+      "label": "label",
+      "errorMessage": ".error-message"
+    },
+    "questions": {
+      "screeningQuestions": ".screening-question",
+      "questionText": ".question-text",
+      "requiredIndicator": ".required"
+    }
+  },
+  "urls": {
+    "jobSearch": "/jobs",
+    "jobView": "/job-listings"
+  },
+  "patterns": {
+    "jobId": "jobid=(\\d+)"
+  },
+  "delays": {
+    "minActionDelay": 3000,
+    "maxActionDelay": 8000,
+    "pageLoadDelay": 2000
+  }
+}

@@ -1,0 +1,14 @@
+docker-compose.yml
+FINAL_IMPLEMENTATION_SUMMARY.md
+FINAL_IMPLEMENTATION_SUMMARY.md
+IMPLEMENTATION_CHECKLIST.md
+IMPLEMENTATION_COMPLETE.md
+/plan
+prd.md
+/backend/audit-service/target/
+/backend/application-service/target/
+/backend/auth-service/target/
+/backend/resume-service/target/
+/backend/resume-service/bin/target/
+/backend/matching-service/target/
+/backend/analytics-service/target/

@@ -1,0 +1,264 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboards
+  namespace: monitoring
+data:
+  careeragent-overview.json: |
+    {
+      "dashboard": {
+        "title": "CareerAgent - Overview",
+        "tags": ["careeragent", "overview"],
+        "timezone": "browser",
+        "schemaVersion": 36,
+        "refresh": "30s",
+        "panels": [
+          {
+            "id": 1,
+            "title": "Service Health",
+            "type": "stat",
+            "targets": [
+              {
+                "expr": "up{namespace=\"careeragent\"}",
+                "legendFormat": "{{job}}"
+              }
+            ],
+            "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+            "options": {
+              "graphMode": "area",
+              "colorMode": "background"
+            }
+          },
+          {
+            "id": 2,
+            "title": "Request Rate",
+            "type": "graph",
+            "targets": [
+              {
+                "expr": "rate(http_requests_total{namespace=\"careeragent\"}[5m])",
+                "legendFormat": "{{job}} - {{status}}"
+              }
+            ],
+            "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+          },
+          {
+            "id": 3,
+            "title": "Response Time (95th percentile)",
+            "type": "graph",
+            "targets": [
+              {
+                "expr": "histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{namespace=\"careeragent\"}[5m]))",
+                "legendFormat": "{{job}}"
+              }
+            ],
+            "gridPos": {"h": 8, "w": 24, "x": 0, "y": 8}
+          },
+          {
+            "id": 4,
+            "title": "Error Rate",
+            "type": "graph",
+            "targets": [
+              {
+                "expr": "rate(http_requests_total{namespace=\"careeragent\",status=~\"5..\"}[5m])",
+                "legendFormat": "{{job}}"
+              }
+            ],
+            "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16}
+          },
+          {
+            "id": 5,
+            "title": "CPU Usage",
+            "type": "graph",
+            "targets": [
+              {
+                "expr": "rate(process_cpu_seconds_total{namespace=\"careeragent\"}[5m])",
+                "legendFormat": "{{job}}"
+              }
+            ],
+            "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16}
+          },
+          {
+            "id": 6,
+            "title": "Memory Usage",
+            "type": "graph",
+            "targets": [
+              {
+                "expr": "process_resident_memory_bytes{namespace=\"careeragent\"} / 1024 / 1024",
+                "legendFormat": "{{job}}"
+              }
+            ],
+            "gridPos": {"h": 8, "w": 12, "x": 0, "y": 24}
+          },
+          {
+            "id": 7,
+            "title": "JVM Heap Usage",
+            "type": "graph",
+            "targets": [
+              {
+                "expr": "jvm_memory_used_bytes{namespace=\"careeragent\",area=\"heap\"} / 1024 / 1024",
+                "legendFormat": "{{job}}"
+              }
+            ],
+            "gridPos": {"h": 8, "w": 12, "x": 12, "y": 24}
+          }
+        ]
+      }
+    }
+
+  careeragent-ai-metrics.json: |
+    {
+      "dashboard": {
+        "title": "CareerAgent - AI Metrics",
+        "tags": ["careeragent", "ai"],
+        "timezone": "browser",
+        "schemaVersion": 36,
+        "refresh": "30s",
+        "panels": [
+          {
+            "id": 1,
+            "title": "AI API Calls",
+            "type": "graph",
+            "targets": [
+              {
+                "expr": "rate(ai_api_calls_total[5m])",
+                "legendFormat": "{{feature}}"
+              }
+            ],
+            "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+          },
+          {
+            "id": 2,
+            "title": "AI API Errors",
+            "type": "graph",
+            "targets": [
+              {
+                "expr": "rate(ai_api_errors_total[5m])",
+                "legendFormat": "{{feature}}"
+              }
+            ],
+            "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+          },
+          {
+            "id": 3,
+            "title": "Token Usage",
+            "type": "graph",
+            "targets": [
+              {
+                "expr": "rate(ai_tokens_used_total[5m])",
+                "legendFormat": "{{feature}} - {{type}}"
+              }
+            ],
+            "gridPos": {"h": 8, "w": 24, "x": 0, "y": 8}
+          },
+          {
+            "id": 4,
+            "title": "AI Cost Estimate",
+            "type": "stat",
+            "targets": [
+              {
+                "expr": "sum(ai_cost_estimate_dollars_total)",
+                "legendFormat": "Total Cost"
+              }
+            ],
+            "gridPos": {"h": 4, "w": 8, "x": 0, "y": 16}
+          },
+          {
+            "id": 5,
+            "title": "Resume Parsing Time",
+            "type": "graph",
+            "targets": [
+              {
+                "expr": "histogram_quantile(0.95, rate(resume_parse_duration_seconds_bucket[5m]))",
+                "legendFormat": "95th percentile"
+              }
+            ],
+            "gridPos": {"h": 8, "w": 16, "x": 8, "y": 16}
+          }
+        ]
+      }
+    }
+
+  careeragent-business-metrics.json: |
+    {
+      "dashboard": {
+        "title": "CareerAgent - Business Metrics",
+        "tags": ["careeragent", "business"],
+        "timezone": "browser",
+        "schemaVersion": 36,
+        "refresh": "30s",
+        "panels": [
+          {
+            "id": 1,
+            "title": "Applications by Status",
+            "type": "piechart",
+            "targets": [
+              {
+                "expr": "applications_total",
+                "legendFormat": "{{status}}"
+              }
+            ],
+            "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+          },
+          {
+            "id": 2,
+            "title": "Applications by Platform",
+            "type": "piechart",
+            "targets": [
+              {
+                "expr": "applications_total",
+                "legendFormat": "{{platform}}"
+              }
+            ],
+            "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+          },
+          {
+            "id": 3,
+            "title": "Daily Applications",
+            "type": "graph",
+            "targets": [
+              {
+                "expr": "rate(applications_created_total[1d])",
+                "legendFormat": "Applications/day"
+              }
+            ],
+            "gridPos": {"h": 8, "w": 24, "x": 0, "y": 8}
+          },
+          {
+            "id": 4,
+            "title": "Match Score Distribution",
+            "type": "histogram",
+            "targets": [
+              {
+                "expr": "job_match_score_bucket",
+                "legendFormat": "{{le}}"
+              }
+            ],
+            "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16}
+          },
+          {
+            "id": 5,
+            "title": "Active Users",
+            "type": "stat",
+            "targets": [
+              {
+                "expr": "count(count by (user_id) (applications_total))",
+                "legendFormat": "Active Users"
+              }
+            ],
+            "gridPos": {"h": 4, "w": 6, "x": 12, "y": 16}
+          },
+          {
+            "id": 6,
+            "title": "Total Resumes",
+            "type": "stat",
+            "targets": [
+              {
+                "expr": "count(resumes_total)",
+                "legendFormat": "Total Resumes"
+              }
+            ],
+            "gridPos": {"h": 4, "w": 6, "x": 18, "y": 16}
+          }
+        ]
+      }
+    }

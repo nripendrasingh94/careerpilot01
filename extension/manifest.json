@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "CareerAgent AI - Job Automation",
+  "version": "1.0.0",
+  "description": "AI-powered job application automation for LinkedIn and Naukri",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "background",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://www.naukri.com/*",
+    "https://api.careeragent.ai/*"
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["src/content-scripts/linkedin.js"],
+      "css": ["src/content-scripts/styles.css"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["https://www.naukri.com/*"],
+      "js": ["src/content-scripts/naukri.js"],
+      "css": ["src/content-scripts/styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/selectors/*.json", "assets/*"],
+      "matches": ["https://www.linkedin.com/*", "https://www.naukri.com/*"]
+    }
+  ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
